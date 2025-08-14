@@ -1,0 +1,110 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+public class contact_system{
+
+    static class Contact {
+        private String name;
+        private String phoneNumber;
+        private String email;
+
+        public Contact(String name, String phoneNumber, String email) {
+            this.name = name;
+            this.phoneNumber = phoneNumber;
+            this.email = email;
+        }
+
+        public void setName(String name) {
+            this.name = name;
+        }
+
+        public void setPhoneNumber(String phoneNumber) {
+            this.phoneNumber = phoneNumber;
+        }
+
+        public void setEmail(String email) {
+            this.email = email;
+        }
+
+        @Override
+        public String toString() {
+            return "Name: " + name + ", Phone: " + phoneNumber + ", Email: " + email;
+        }
+    }
+
+    static ArrayList<Contact> contacts = new ArrayList<>();
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter your choices (1-5). Example:");
+        System.out.println("1 ADD CONTACT INFO");
+        System.out.println("2 SHOW CONTACT LIST");
+        System.out.println("3 EDIT CONTACT INFO");
+        System.out.println("4 DELETE CONTACT NO");
+        System.out.println("5 EXIT");
+        System.out.println("ENTER YOUR CHOICE FROM 1 TO 5:");
+
+        while (true) {
+            int choice = scanner.nextInt();
+            scanner.nextLine(); 
+
+            if (choice == 1) {
+                System.out.print("Enter name: ");
+                String name = scanner.nextLine();
+                System.out.print("Enter phone number: ");
+                String phone = scanner.nextLine();
+                System.out.print("Enter email: ");
+                String email = scanner.nextLine();
+                contacts.add(new Contact(name, phone, email));
+                System.out.println("Contact added.");
+            } else if (choice == 2) {
+                viewContacts();
+            } else if (choice == 3) {
+                viewContacts();
+                System.out.print("Enter index to edit (1-based): ");
+                int index = scanner.nextInt();
+                scanner.nextLine();
+                if (index >= 1 && index <= contacts.size()) {
+                    Contact c = contacts.get(index - 1);
+                    System.out.print("New name: ");
+                    c.setName(scanner.nextLine());
+                    System.out.print("New phone: ");
+                    c.setPhoneNumber(scanner.nextLine());
+                    System.out.print("New email: ");
+                    c.setEmail(scanner.nextLine());
+                    System.out.println("Contact updated.");
+                } else {
+                    System.out.println("Invalid index.");
+                }
+            } else if (choice == 4) {
+                viewContacts();
+                System.out.print("Enter index to delete (1-based): ");
+                int index = scanner.nextInt();
+                scanner.nextLine();
+                if (index >= 1 && index <= contacts.size()) {
+                    contacts.remove(index - 1);
+                    System.out.println("Contact deleted.");
+                } else {
+                    System.out.println("Invalid index.");
+                }
+            } else if (choice == 5) {
+                System.out.println("Exiting program.");
+                break;
+            } else {
+                System.out.println("Invalid choice.");
+            }
+        }
+
+        scanner.close();
+    }
+
+    private static void viewContacts() {
+        if (contacts.isEmpty()) {
+            System.out.println("No contacts found.");
+        } else {
+            System.out.println("Contact List:");
+            for (int i = 0; i < contacts.size(); i++) {
+                System.out.println((i + 1) + ". " + contacts.get(i));
+            }
+        }
+    }
+}
